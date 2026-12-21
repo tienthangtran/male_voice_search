@@ -1,0 +1,657 @@
+{
+  "pitch_method": "acf_peak",
+  "total_files": 1085,
+  "total_speakers": 15,
+  "recommended_metric": "euclidean",
+  "comparisons": [
+    {
+      "name": "Khong chuan hoa + Euclidean",
+      "metric": "euclidean",
+      "scaled": false,
+      "top1_accuracy": 81.11,
+      "top5_hit_rate": 92.35,
+      "precision_at_5": 65.27,
+      "mrr": 0.8549,
+      "eval_ms": 68.24
+    },
+    {
+      "name": "Khong chuan hoa + Cosine",
+      "metric": "cosine",
+      "scaled": false,
+      "top1_accuracy": 93.46,
+      "top5_hit_rate": 98.53,
+      "precision_at_5": 87.67,
+      "mrr": 0.955,
+      "eval_ms": 36.32
+    },
+    {
+      "name": "Z-score + Euclidean",
+      "metric": "euclidean",
+      "scaled": true,
+      "top1_accuracy": 98.25,
+      "top5_hit_rate": 99.82,
+      "precision_at_5": 96.68,
+      "mrr": 0.9892,
+      "eval_ms": 61.78
+    },
+    {
+      "name": "Z-score + Cosine",
+      "metric": "cosine",
+      "scaled": true,
+      "top1_accuracy": 97.33,
+      "top5_hit_rate": 99.54,
+      "precision_at_5": 95.52,
+      "mrr": 0.9819,
+      "eval_ms": 33.37
+    }
+  ],
+  "best_confusion_matrix": {
+    "labels": [
+      "VIVOSSPK12",
+      "VIVOSSPK15",
+      "VIVOSSPK18",
+      "VIVOSSPK19",
+      "VIVOSSPK20",
+      "VIVOSSPK21",
+      "VIVOSSPK23",
+      "VIVOSSPK24",
+      "VIVOSSPK27",
+      "VIVOSSPK29",
+      "VIVOSSPK30",
+      "VIVOSSPK32",
+      "VIVOSSPK33",
+      "VIVOSSPK36",
+      "VIVOSSPK37"
+    ],
+    "matrix": [
+      [
+        68,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        57,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        67,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        43,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        95,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        75,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        70,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        71,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        73,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        71,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78
+      ]
+    ]
+  },
+  "avg_vector_search_ms": 0.086,
+  "loso_unseen_speaker": [
+    {
+      "hidden_speaker": "VIVOSSPK12",
+      "query_count": 68,
+      "avg_f0_hz": 137.03,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK15",
+          "top5_share_pct": 46.2
+        },
+        {
+          "speaker_id": "VIVOSSPK36",
+          "top5_share_pct": 30.0
+        },
+        {
+          "speaker_id": "VIVOSSPK23",
+          "top5_share_pct": 15.6
+        }
+      ],
+      "mean_f0_gap_hz": 13.55,
+      "mean_centroid_gap_hz": 131.47,
+      "mean_top5_similarity_pct": 79.55
+    },
+    {
+      "hidden_speaker": "VIVOSSPK15",
+      "query_count": 71,
+      "avg_f0_hz": 157.3,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK36",
+          "top5_share_pct": 73.0
+        },
+        {
+          "speaker_id": "VIVOSSPK27",
+          "top5_share_pct": 21.4
+        },
+        {
+          "speaker_id": "VIVOSSPK12",
+          "top5_share_pct": 4.2
+        }
+      ],
+      "mean_f0_gap_hz": 15.54,
+      "mean_centroid_gap_hz": 123.45,
+      "mean_top5_similarity_pct": 83.29
+    },
+    {
+      "hidden_speaker": "VIVOSSPK18",
+      "query_count": 58,
+      "avg_f0_hz": 160.66,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 49.3
+        },
+        {
+          "speaker_id": "VIVOSSPK33",
+          "top5_share_pct": 31.0
+        },
+        {
+          "speaker_id": "VIVOSSPK32",
+          "top5_share_pct": 11.4
+        }
+      ],
+      "mean_f0_gap_hz": 14.36,
+      "mean_centroid_gap_hz": 132.87,
+      "mean_top5_similarity_pct": 80.96
+    },
+    {
+      "hidden_speaker": "VIVOSSPK19",
+      "query_count": 68,
+      "avg_f0_hz": 174.29,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK20",
+          "top5_share_pct": 67.1
+        },
+        {
+          "speaker_id": "VIVOSSPK27",
+          "top5_share_pct": 11.5
+        },
+        {
+          "speaker_id": "VIVOSSPK30",
+          "top5_share_pct": 10.6
+        }
+      ],
+      "mean_f0_gap_hz": 10.9,
+      "mean_centroid_gap_hz": 95.67,
+      "mean_top5_similarity_pct": 84.86
+    },
+    {
+      "hidden_speaker": "VIVOSSPK20",
+      "query_count": 49,
+      "avg_f0_hz": 154.78,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 51.8
+        },
+        {
+          "speaker_id": "VIVOSSPK19",
+          "top5_share_pct": 20.0
+        },
+        {
+          "speaker_id": "VIVOSSPK30",
+          "top5_share_pct": 9.8
+        }
+      ],
+      "mean_f0_gap_hz": 10.07,
+      "mean_centroid_gap_hz": 73.21,
+      "mean_top5_similarity_pct": 87.75
+    },
+    {
+      "hidden_speaker": "VIVOSSPK21",
+      "query_count": 95,
+      "avg_f0_hz": 132.58,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK23",
+          "top5_share_pct": 54.5
+        },
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 28.8
+        },
+        {
+          "speaker_id": "VIVOSSPK32",
+          "top5_share_pct": 10.3
+        }
+      ],
+      "mean_f0_gap_hz": 14.75,
+      "mean_centroid_gap_hz": 82.76,
+      "mean_top5_similarity_pct": 83.14
+    },
+    {
+      "hidden_speaker": "VIVOSSPK23",
+      "query_count": 82,
+      "avg_f0_hz": 142.25,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 36.8
+        },
+        {
+          "speaker_id": "VIVOSSPK29",
+          "top5_share_pct": 28.8
+        },
+        {
+          "speaker_id": "VIVOSSPK33",
+          "top5_share_pct": 24.1
+        }
+      ],
+      "mean_f0_gap_hz": 8.95,
+      "mean_centroid_gap_hz": 82.98,
+      "mean_top5_similarity_pct": 88.15
+    },
+    {
+      "hidden_speaker": "VIVOSSPK24",
+      "query_count": 75,
+      "avg_f0_hz": 125.79,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK23",
+          "top5_share_pct": 50.1
+        },
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 29.1
+        },
+        {
+          "speaker_id": "VIVOSSPK20",
+          "top5_share_pct": 12.5
+        }
+      ],
+      "mean_f0_gap_hz": 7.26,
+      "mean_centroid_gap_hz": 80.04,
+      "mean_top5_similarity_pct": 85.71
+    },
+    {
+      "hidden_speaker": "VIVOSSPK27",
+      "query_count": 75,
+      "avg_f0_hz": 163.35,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK20",
+          "top5_share_pct": 31.2
+        },
+        {
+          "speaker_id": "VIVOSSPK19",
+          "top5_share_pct": 27.2
+        },
+        {
+          "speaker_id": "VIVOSSPK15",
+          "top5_share_pct": 25.3
+        }
+      ],
+      "mean_f0_gap_hz": 8.57,
+      "mean_centroid_gap_hz": 104.06,
+      "mean_top5_similarity_pct": 84.89
+    },
+    {
+      "hidden_speaker": "VIVOSSPK29",
+      "query_count": 78,
+      "avg_f0_hz": 135.69,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK23",
+          "top5_share_pct": 44.1
+        },
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 32.1
+        },
+        {
+          "speaker_id": "VIVOSSPK33",
+          "top5_share_pct": 13.8
+        }
+      ],
+      "mean_f0_gap_hz": 7.2,
+      "mean_centroid_gap_hz": 84.48,
+      "mean_top5_similarity_pct": 87.01
+    },
+    {
+      "hidden_speaker": "VIVOSSPK30",
+      "query_count": 70,
+      "avg_f0_hz": 183.19,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK20",
+          "top5_share_pct": 82.0
+        },
+        {
+          "speaker_id": "VIVOSSPK27",
+          "top5_share_pct": 10.6
+        },
+        {
+          "speaker_id": "VIVOSSPK19",
+          "top5_share_pct": 4.6
+        }
+      ],
+      "mean_f0_gap_hz": 13.58,
+      "mean_centroid_gap_hz": 100.31,
+      "mean_top5_similarity_pct": 84.58
+    },
+    {
+      "hidden_speaker": "VIVOSSPK32",
+      "query_count": 71,
+      "avg_f0_hz": 162.13,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 28.5
+        },
+        {
+          "speaker_id": "VIVOSSPK33",
+          "top5_share_pct": 23.9
+        },
+        {
+          "speaker_id": "VIVOSSPK21",
+          "top5_share_pct": 22.8
+        }
+      ],
+      "mean_f0_gap_hz": 19.06,
+      "mean_centroid_gap_hz": 97.91,
+      "mean_top5_similarity_pct": 80.29
+    },
+    {
+      "hidden_speaker": "VIVOSSPK33",
+      "query_count": 75,
+      "avg_f0_hz": 150.67,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK23",
+          "top5_share_pct": 47.7
+        },
+        {
+          "speaker_id": "VIVOSSPK37",
+          "top5_share_pct": 15.7
+        },
+        {
+          "speaker_id": "VIVOSSPK20",
+          "top5_share_pct": 12.8
+        }
+      ],
+      "mean_f0_gap_hz": 9.42,
+      "mean_centroid_gap_hz": 92.98,
+      "mean_top5_similarity_pct": 85.4
+    },
+    {
+      "hidden_speaker": "VIVOSSPK36",
+      "query_count": 71,
+      "avg_f0_hz": 180.33,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK15",
+          "top5_share_pct": 90.1
+        },
+        {
+          "speaker_id": "VIVOSSPK27",
+          "top5_share_pct": 5.4
+        },
+        {
+          "speaker_id": "VIVOSSPK30",
+          "top5_share_pct": 3.4
+        }
+      ],
+      "mean_f0_gap_hz": 13.75,
+      "mean_centroid_gap_hz": 164.22,
+      "mean_top5_similarity_pct": 83.18
+    },
+    {
+      "hidden_speaker": "VIVOSSPK37",
+      "query_count": 79,
+      "avg_f0_hz": 135.1,
+      "top_nearest_speakers": [
+        {
+          "speaker_id": "VIVOSSPK23",
+          "top5_share_pct": 39.5
+        },
+        {
+          "speaker_id": "VIVOSSPK20",
+          "top5_share_pct": 23.3
+        },
+        {
+          "speaker_id": "VIVOSSPK29",
+          "top5_share_pct": 11.9
+        }
+      ],
+      "mean_f0_gap_hz": 8.91,
+      "mean_centroid_gap_hz": 86.55,
+      "mean_top5_similarity_pct": 88.16
+    }
+  ]
+}

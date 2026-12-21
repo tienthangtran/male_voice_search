@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tìm kiếm giọng nói nam · Nhóm 12</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CSDL ĐPT • Nhóm 12</div>
+        <h1>HỆ CSDL LƯU TRỮ VÀ TÌM KIẾM GIỌNG NÓI NAM</h1>
+        <p class="subtitle">13 MFCC trung bình + F0 trung vị từ đỉnh ACF + Spectral Centroid trung bình</p>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="tab-search">Tìm kiếm Top 5</button>
+        <button class="nav-btn" data-tab="tab-db">Quản trị CSDL</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: SEARCH ==================== -->
+    <section id="tab-search" class="tab-panel active">
+      <div class="card">
+        <div class="input-mode-tabs">
+          <button id="mode-upload-btn" class="mode-btn active" type="button">1. Tải lên tệp âm thanh WAV mới</button>
+          <button id="mode-sample-btn" class="mode-btn" type="button">2. Chọn nhanh file mẫu trong CSDL</button>
+        </div>
+
+        <!-- Mode 1: Upload WAV -->
+        <div id="mode-upload-panel" class="mode-panel active">
+          <label class="dropzone" for="wav-file-input">
+            <div class="dropzone-icon">🎙️</div>
+            <div class="dropzone-title">Nhấn vào đây hoặc kéo thả file <strong>.WAV</strong> giọng nam vào</div>
+            <div class="dropzone-hint">Hỗ trợ mọi file WAV (hệ thống tự chuẩn hóa về Mono, 16.000 Hz trước khi trích rút)</div>
+            <input id="wav-file-input" type="file" accept=".wav,audio/wav" hidden />
+          </label>
+          <div id="upload-preview-box" class="preview-box hidden">
+            <div>
+              <span class="pill pill-blue">File đầu vào</span>
+              <strong id="upload-file-name"></strong>
+            </div>
+            <audio id="upload-audio-player" controls></audio>
+          </div>
+        </div>
+
+        <!-- Mode 2: Sample from DB -->
+        <div id="mode-sample-panel" class="mode-panel">
+          <div class="sample-row">
+            <div class="form-group">
+              <label for="sample-select">Chọn tệp mẫu trong CSDL</label>
+              <select id="sample-select"></select>
+            </div>
+          </div>
+          <div id="sample-preview-box" class="preview-box hidden">
+            <div>
+              <span class="pill pill-blue">File mẫu</span>
+              <strong id="sample-file-name"></strong>
+              <span id="sample-speaker-badge" class="pill pill-gray"></span>
+            </div>
+            <audio id="sample-audio-player" controls></audio>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="search-controls">
+          <div class="control-options">
+            <span class="inline-label">Khoảng cách Euclid trên Z-score</span>
+            <label class="checkbox-label">
+              <input type="checkbox" id="exclude-self-chk" />
+              Loại bỏ chính file đang chọn khỏi Top 5 (giả lập file câu nói mới)
+            </label>
+          </div>
+          <button id="btn-run-search" class="btn-primary" type="button">
+            🔍 BẮT ĐẦU TÌM KIẾM TOP 5 TƯƠNG ĐỒNG
+          </button>
+        </div>
+        <div id="search-error" class="alert-error hidden"></div>
+      </div>
+
+      <!-- Loading -->
+      <div id="search-loading" class="loading-box hidden">
+        Đang trích rút đặc trưng 15 chiều &amp; truy vấn CSDL...
+      </div>
+
+      <!-- Search Results -->
+      <div id="search-results-area" class="hidden">
+        <!-- Query Summary -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2>THÔNG TIN TRÍCH RÚT CỦA ÂM THANH ĐẦU VÀO</h2>
+            <span id="timing-badge" class="pill pill-green"></span>
+          </div>
+          <div class="kpi-grid kpi-grid-6" id="query-kpi-grid"></div>
+        </div>
+
+        <!-- Top 5 Results -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2>KẾT QUẢ TOP 5 TỆP ÂM THANH GIỐNG NHẤT (XẾP GIẢM DẦN)</h2>
+            <span id="searched-count-badge" class="pill pill-gray"></span>
+          </div>
+          <div id="top5-list" class="top5-list"></div>
+        </div>
+
+        <div class="card">
+            <h3 class="section-sub">Bảng đối chiếu Vector 15 chiều: Giá trị gốc (Raw) &amp; Chuẩn hóa (Z-score)</h3>
+            <p class="hint-text">
+              Công thức chuẩn hóa: <code>z[i] = (x[i] - mean[i]) / std[i]</code>. Giá trị tham số <code>mean</code>, <code>std</code> lấy từ bảng <code>scaler_params</code> trong CSDL.
+            </p>
+            <div class="table-wrap">
+              <table id="intermediate-table" class="data-table"></table>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DATABASE MANAGEMENT ==================== -->
+    <section id="tab-db" class="tab-panel">
+      <div class="kpi-grid kpi-grid-4" id="db-kpi-grid"></div>
+
+      <div class="card">
+        <h2>THỐNG KÊ 15 NGƯỜI NÓI TRONG BẢNG <code>speakers</code></h2>
+        <div class="table-wrap">
+          <table id="speakers-table" class="data-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>DANH SÁCH BẢN GHI TRONG <code>audio_files</code> &amp; <code>audio_features</code></h2>
+          <div class="db-filters">
+            <select id="db-speaker-filter">
+              <option value="">-- Tất cả 15 người nói --</option>
+            </select>
+            <input type="text" id="db-search-input" placeholder="Tìm theo tên file (VD: Male0001)..." />
+            <button id="db-filter-btn" class="btn-secondary" type="button">Lọc</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="db-files-table" class="data-table"></table>
+        </div>
+        <div class="pagination-bar">
+          <button id="db-prev-btn" class="btn-secondary" type="button">← Trang trước</button>
+          <span id="db-page-info">Trang 1</span>
+          <button id="db-next-btn" class="btn-secondary" type="button">Trang sau →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Feature Vector Modal -->
+  <div id="vector-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="modal-title">Chi tiết Vector 15 chiều</h3>
+        <button id="modal-close-btn" class="btn-secondary" type="button">Đóng</button>
+      </div>
+      <div id="modal-body" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

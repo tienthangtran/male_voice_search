@@ -1,0 +1,180 @@
+[0] 
+[1] MỤC LỤC
+[2] 
+[3] GIỚI THIỆU ĐỀ TÀI
+[4] Bài tập lớn nhằm xây dựng một hệ cơ sở dữ liệu đa phương tiện để phục vụ việc lưu trữ và tìm kiếm các file giọng nói đàn ông dựa trên đặc trưng âm thanh. Hệ thống được triển khai qua các bước chính như sau:
+[5] Thu thập và xây dựng một bộ dữ liệu âm thanh gồm ít nhất 1000 files âm thanh giọng nói đàn ông.
+[6] Xây dựng các bộ đặc trưng để nhận diện các giọng nói từ bộ dữ liệu đã thu thập, các bộ đặc trưng biểu diễn đặc điểm của từng giọng nói giúp mô tả những điểm tương đồng và khác biệt giữa các giọng nói.
+[7] Trích rút các đặc trưng từ các file âm thanh đã thu thập, xây dựng hệ cơ sở dữ liệu để quản trị các đặc trưng âm thanh cho tất cả các files dữ liệu.
+[8] Triển khai hệ thống tìm kiếm giọng nói đàn ông tương đồng, với đầu vào là một file âm thanh mới về một giọng nói đàn ông (của người đã có hoặc chưa có trong bộ dữ liệu), đầu ra là 5 files âm thanh giống nhất, xếp thứ tự giảm dần về độ tương đồng với âm thanh đầu vào.
+[9] Báo cáo môn học lần một tập trung thực hiện hai yêu cầu đầu tiên của đề tài, bao gồm xây dựng tập dữ liệu giọng nói đàn ông và xây dựng bộ đặc trưng âm thanh phục vụ cho quá trình tìm kiếm dữ liệu đa phương tiện. Báo cáo hướng đến các mục tiêu sau:
+[10] Xây dựng bộ dữ liệu giọng nói đàn ông từ nguồn dữ liệu trên internet, lựa chọn và chuẩn hóa các file trước khi phân tích đặc điểm, đặc trưng của các giọng nói.
+[11] Phân tích, xác định những điểm tương đồng và khác biệt giữa các file dựa trên các đặc điểm âm thanh của giọng nói.
+[12] Tìm hiểu và xây dựng bộ đặc trưng âm thanh có khả năng biểu diễn đặc điểm của từng file giọng nói. Phân tích ý nghĩa và giá trị thông tin của từng đặc trưng.
+[13] Các nội dung trên sẽ tạo cơ sở cho các giai đoạn tiếp theo, trong đó bộ dữ liệu đã được xây dựng và chuẩn hóa sẽ được sử dụng làm đầu vào cho quá trình trích xuất các đặc trưng âm thanh. Các đặc trưng được lựa chọn sẽ là cơ sở để xây dựng vector đặc trưng cho từng file, phục vụ cho việc lưu trữ trong hệ cơ sở dữ liệu đa phương tiện và thực hiện tìm kiếm, so sánh độ tương đồng giữa các file giọng nói ở các giai đoạn tiếp theo của đề tài.
+[14] 
+[15] CHƯƠNG 1: MÔ TẢ ĐẶC ĐIỂM CỦA CÁC FILE ÂM THANH
+[16] 1.1. Tổng quan về bộ dữ liệu
+[17] - Bộ dữ liệu được sử dụng trong bài tập lớn được trích ra từ bộ ngữ liệu chuẩn VIVOS  do AILAB - Trường ĐH Khoa học Tự nhiên, ĐHQG TP.HCM phát triển.
+[18] - Tiêu chí chọn file:
+[19] Chỉ chứa tiếng giọng nói đàn ông ở chế độ ổn định.
+[20] Không có tạp âm hoặc âm thanh ngoại lai.
+[21] Chất lượng ghi âm đủ rõ ràng.
+[22] - Tổng số file dữ liệu thu thập: 1.085 files:
+[23] Số lượng người nói: 15 người đàn ông khác nhau. 
+[24] Quy cách người nói: Mỗi file âm thanh chỉ có đúng một người nói độc thoại, đọc trọn vẹn một câu, không bị chồng lấn giọng hay tạp âm nền lớn.
+[25] Ngôn ngữ: Tiếng Việt.
+[26] Định dạng file lưu trữ:
+[27] Định dạng: WAV.
+[28] Tần số lấy mẫu: 16.000 Hz.
+[29] Số kênh: Mono (1 kênh).
+[30] Độ sâu: 16 bit.
+[31] Thống kê thời lượng: Các file âm thanh có thời lượng kéo dài từ 3 giây đến dưới 10 giây.
+[32] 
+[33] 1.2. Cấu trúc tổ chức dữ liệu
+[34] - Bộ dữ liệu gồm 1.085 tệp âm thanh giọng nói đàn ông được tổ chức phân cấp theo từng thư mục có đặt tên để định danh người nói, tên thư mục định danh người nói được giữ nguyên từ bộ dữ liệu gốc VIVOS, các tệp âm thanh được chuẩn hóa và đánh tên tệp tuần tự từ Male0001.wav đến Male1085.wav với cấu trúc cây thư mục chi tiết như sau:
+[35] 1000_MALE/
+ ├── VIVOSSPK12/     (68 tệp: Male0001.wav -> Male0068.wav)
+ ├── VIVOSSPK15/     (71 tệp: Male0069.wav -> Male0139.wav)
+ ├── VIVOSSPK18/     (58 tệp: Male0140.wav -> Male0197.wav)
+ ├── VIVOSSPK19/     (68 tệp: Male0198.wav -> Male0265.wav)
+ ├── VIVOSSPK20/     (49 tệp: Male0266.wav -> Male0314.wav)
+ ├── VIVOSSPK21/     (95 tệp: Male0315.wav -> Male0409.wav)
+ ├── VIVOSSPK23/     (82 tệp: Male0410.wav -> Male0491.wav)
+ ├── VIVOSSPK24/     (75 tệp: Male0492.wav -> Male0566.wav)
+ ├── VIVOSSPK27/     (75 tệp: Male0567.wav -> Male0641.wav)
+ ├── VIVOSSPK29/     (78 tệp: Male0642.wav -> Male0719.wav)
+ ├── VIVOSSPK30/     (70 tệp: Male0720.wav -> Male0789.wav)
+ ├── VIVOSSPK32/     (71 tệp: Male0790.wav -> Male0860.wav)
+ ├── VIVOSSPK33/     (75 tệp: Male0861.wav -> Male0935.wav)
+ ├── VIVOSSPK36/     (71 tệp: Male0936.wav -> Male1006.wav)
+ └── VIVOSSPK37/     (79 tệp: Male1007.wav -> Male1085.wav)
+[36] - Toàn bộ dữ liệu được lưu trữ theo cấu trúc thư mục 2 cấp:
+[37] Cấp 1 (Thư mục gốc 1000_MALE): Chứa 15 thư mục con đại diện cho 15 cá nhân người đàn ông nói khác nhau. Cách phân chia này đóng vai trò như nhãn thực tế, phục vụ cho việc kiểm thử và đánh giá độ chính xác của hệ thống tìm kiếm file âm thanh tương đồng ở các bước tiếp theo.
+[38] Cấp 2 (Các tệp âm thanh): Bên trong mỗi thư mục người nói chứa các tệp phát âm câu đọc độc thoại độc lập.
+[39] 1.3. Phân tích các đặc điểm giống nhau của các giọng nói trong file.
+[40] Đặc điểm về tần số cơ bản (F₀ - Pitch): Toàn bộ 1.085 file đều là giọng đàn ông trưởng thành, do đó cao độ cơ bản của các giọng nói trong file đều mang tính chất trầm, thường nằm phổ biến trong dải tần số thấp từ 85 Hz đến 180 Hz, khác biệt rõ rệt so với giọng phụ nữ từ 165 đến 255 Hz và trẻ em từ 250 Hz trở lên.
+[41] Ngôn ngữ và bối cảnh: Đều sử dụng ngôn ngữ là tiếng Việt. Chất lượng âm thanh rõ ràng và ít có tạp âm nền.
+[42] 1.4. Phân tích các đặc điểm khác nhau của các giọng nói trong các file.
+[43] - Dù cùng là nam giới, các file giọng nói vẫn có sự phân hóa rõ nét để phân biệt từng cá nhân:
+[44] Nhóm những người có chất giọng trầm: Giọng nghe trầm.
+[45] Nhóm những người có chất giọng tầm trung: Chiếm đa số, có cao độ ở mức vừa phải.
+[46] Nhóm những người có chất giọng cao: Giọng nghe cao hơn, có xu hướng bổng hơn mặt bằng chung của nam giới.
+[47] Khác biệt về tốc độ nói và ngữ điệu:
+[48] Tốc độ nói: Có những file âm thanh người nói nói với tốc độ chậm, có những file thì nói với tốc độ vừa phải, có những file thì nói với tốc độ khá nhanh.
+[49] Có người nói với ngữ điệu phẳng, đều đều, có người thì nói có  nhấn nhá, luyến láy thanh điệu.
+[50] 
+[51] CHƯƠNG 2: XÂY DỰNG BỘ ĐẶC TRƯNG ĐỂ NHẬN DIỆN GIỌNG NÓI TỪ BỘ DỮ LIỆU ĐÃ THU THẬP.
+[52] 2.1. Giới thiệu chung về bộ đặc trưng
+[53] - Đối với bài toán nhận diện và tìm kiếm giọng nói tương đồng, việc lựa chọn bộ đặc trưng phù hợp đóng vai trò then chốt quyết định chất lượng của hệ thống. Mỗi file âm thanh giọng nói cần được biểu diễn bằng một vector đặc trưng số học, từ đó cho phép đo lường mức độ tương đồng giữa các giọng nói với nhau. Việc lựa chọn bộ đặc trưng cho hệ thống dựa trên 3 tiêu chí chính:
+[54] Tính đại diện: Phản ánh chân thực chất giọng riêng, âm sắc cùng độ trầm bổng tự nhiên của mỗi người nói.
+[55] Tính phân biệt: Giúp hệ thống nhận ra điểm tương đồng giữa các file giọng nói của cùng một người dù nói các câu khác nhau, đồng thời phân biệt rõ ràng sự khác biệt giữa các người nói khác nhau dù đều là giọng đàn ông.
+[56] Tính ổn định và gọn nhẹ: Dữ liệu được biểu diễn với dưới dạng Vector vừa phải, ngắn gọn giúp thuận tiện lưu trữ và tối ưu tốc độ tìm kiếm trong cơ sở dữ liệu, đồng thời giữ được sự ổn định, ít bị ảnh hưởng bởi độ to của giọng nói, giảm ảnh hưởng của nội dung câu thoại.
+[57] - Từ những tiêu chí trên, nhóm sử dụng bộ đặc trưng dưới đây: 
+[58] MFCC (Mel-Frequency Cepstral Coefficients) (13 chiều): Đại diện cho đường bao phổ âm học, đóng vai trò quan trọng trong việc phân biệt danh tính người nói.
+[59] Pitch - F0 (1 chiều) : Đại diện cho nguồn dao động tuần hoàn của âm thanh, thể hiện độ cao/thấp (trầm/bổng) của giọng nói.
+[60] Spectral Centroid (1 chiều): Đặc trưng phản ánh trọng tâm của phổ tần số, thể hiện độ sáng của giọng.
+[61] - Bộ 3 đặc trưng được sử dụng để số hóa file âm thanh thành một Vector 15 chiều kết hợp từ giá trị trung bình MFCC, trung bình Spectral Centroid và giá trị trung vị Pitch - F0 phân tích và tính toán từ mỗi đặc trưng.
+[62] 
+[63] 2.2. Đặc trưng MFCC (Mel-Frequency Cepstral Coefficients)
+[64] 2.2.1. Giới thiệu về MFCC
+[65] - MFCC là một trong những đặc trưng được sử dụng phổ biến và hiệu quả nhất trong lĩnh vực xử lý giọng nói và nhận dạng người nói. Quy trình trích xuất MFCC gồm các bước chính:
+[66] Bước 1 – Tiền xử lý: Chia tín hiệu âm thanh thành các Frame ngắn (thường 25 – 40 ms) có chồng lấn, áp dụng cửa sổ Hamming để giảm hiệu ứng rò rỉ phổ.
+[67] Bước 2 – Biến đổi Fourier (FFT): Tính phổ tần số cho từng frame bằng biến đổi Fourier nhanh (Fast Fourier Transform).
+[68] Bước 3 – Áp dụng bộ lọc Mel: Đưa phổ tần số qua một bộ lọc gồm nhiều bộ lọc tam giác phân bố theo thang Mel. Mỗi bộ lọc tích lũy năng lượng trong một dải tần tương ứng.
+[69] Bước 4 – Lấy logarit: Tính Logarit của năng lượng đầu ra từ mỗi bộ lọc Mel, mô phỏng cảm nhận cường độ phi tuyến của tai người.
+[70] Bước 5 – Biến đổi Cosine rời rạc (DCT): Áp dụng DCT để giải tương quan giữa các hệ số và thu được các hệ số MFCC. Thông thường, chỉ giữ lại 13 hệ số đầu tiên.
+[71] - Mỗi file âm thanh được trích xuất 13 hệ số MFCC cho từng frame, sau đó tính giá trị trung bình (mean) trên toàn bộ các frame, thu được vector 13 chiều đại diện cho file đó.
+[72] - Công thức chuyển đổi từ tần số Héc (Hz) sang thang Mel:
+[73] 
+[74] Trong đó: f là tần số tính theo Hz, m là tần số tương ứng trên thang Mel.
+[75] - Hệ số cepstral MFCC thứ n tại khung thời gian t qua phép biến đổi DCT:
+[76] 
+[77] Trong đó: 
+[78] cn[t] là hệ số MFCC thứ n (n = 1, 2, ..., 13) tại khung thời gian t..
+[79] M là tổng số bộ lọc Mel trong dãy lọc (thường M = 26 hoặc M = 40). 
+[80] Sm là  năng lượng đầu ra của bộ lọc Mel thứ m tại khung t.
+[81] - Để biểu diễn đặc trưng toàn file nạp vào cơ sở dữ liệu, vector trung bình 13 chiều được tổng hợp trên toàn bộ Ts khung phát ra tiếng nói:
+[82] 
+[83] c[t]: Vector MFCC tại khung thời gian thứ t.
+[84] t : Chỉ số đếm khung thời gian, chạy từ khung thứ 1 đến khung cuối cùng Ts.
+[85] Ts:  Tổng số khung thực sự phát ra tiếng nói trong file sau khi đã lọc bỏ các đoạn im lặng và ngắt nghỉ.
+[86]  : Là giá trị trung bình của từng hệ số MFCC tương ứng từ bậc 1 đến bậc 13 trên toàn bộ file.
+[87] 
+[88] 2.2.2. Giá trị thông tin và ý nghĩa của đặc trưng MFCC
+[89] - Trong quá trình xử lý giọng nói, đặc trưng MFCC cung cấp các thông tin quan trọng sau:
+[90] Đặc trưng âm sắc và khả năng phân biệt người nói: 13 hệ số MFCC phản ánh đường bao phổ âm của tín hiệu giọng nói. Các hệ số bậc thấp (c1, c2, c3 ) mô tả hình dạng tổng thể của phổ, liên quan đến chất giọng chung. Các hệ số bậc cao hơn (c₄ trở đi) ghi nhận các chi tiết tinh tế hơn, giúp phân biệt các chất giọng gần giống nhau.
+[91] Hai giọng nói có vector MFCC mean gần nhau cho thấy chúng có cấu trúc bao phổ giống nhau, tức là có âm sắc, chất giọng tương tự, phù hợp khi tìm kiếm các file cùng một người nói hoặc chất giọng giống nhau.
+[92] Hai giọng nói có vector MFCC mean cách xa nhau sẽ phản ánh sự khác biệt về âm sắc của từng giọng nói.
+[93] Tính ổn định: Việc lấy các giá trị MFCC mean toàn file kết hợp với phép nén Logarit và biến đổi DCT giúp vector đặc trưng giữ được sự ổn định tốt ngay cả khi người nói đọc các câu từ khác nhau.
+[94] 2.3. Đặc trưng Pitch – F₀ (Tần số cơ bản)
+[95] 2.3.1. Giới thiệu về Pitch - F₀
+[96] - Tần số cơ bản (F₀): Là đại lượng vật lý đo lường tốc độ dao động tuần hoàn thấp nhất của tín hiệu âm thanh trong một giây, có thể đo đạc chính xác bằng máy tính và có đơn vị đo là Hz.
+[97] - Pitch (Cao độ): Là thuộc tính thể hiện sự cảm nhận và đánh giá của tai người về độ trầm hay bổng của âm thanh đó.
+[98] - Trong thực tế, Pitch là cách tai người cảm nhận âm thanh từ tần số F₀ (tần số càng cao thì nghe càng bổng, tần số càng thấp thì nghe càng trầm). Còn trong xử lý tín hiệu số và nhận diện giọng nói, F₀ là cơ sở vật lý quan trọng nhất quyết định nên Pitch. Vì vậy trong đề tài này, hai đặc trưng Pitch và F₀ được quy ước gộp lại và đo bằng tần số F0.
+[99] - Tần số cơ bản F₀ được xác định từ chu kỳ cơ bản T₀ của dạng sóng âm thanh:
+[100] F₀ = 1 / T₀
+[101] Trong đó: T₀ là chu kỳ cơ bản (giây) – khoảng thời gian giữa hai lần rung liên tiếp của dây thanh, F₀ là tần số cơ bản (Hz).
+[102] - Trong thực tế, F₀ thường được ước lượng bằng phương pháp hàm tự tương quan (Autocorrelation Function – ACF). Hàm tự tương quan đo mức độ tương tự giữa tín hiệu và chính nó khi dịch chuyển một khoảng thời gian τ:
+[103] 
+[104] τ : Là độ trễ (khoảng dịch chuyển), được tính bằng số mẫu.
+[105] : Là giá trị tự tương quan tại độ trễ 
+[106] :  Giá trị biên độ sóng âm tại vị trí mẫu thứ .
+[107] : Giá trị biên độ sóng âm tại vị trí mẫu thứ  (đoạn sóng đã bị kéo đi một đoạn ).
+[108] - Tần số cơ bản  tại từng khung thời gian được xác định dựa trên chu kỳ lặp lại của bước sóng. Để cô đọng toàn bộ file âm thanh thành một con số duy nhất lưu vào cơ sở dữ liệu, ta tính giá trị trung vị F0 trên các đoạn có tiếng nói:
+[109] 
+[110] F0_median = median{ F0​[t] | t=1,2,…,Tv​ }
+[111] Trong đó: 
+[112] : Là tần số cơ bản tại khung thời gian thứ t (đo bằng Hz). 
+[113] : Là tần số lấy mẫu của file âm thanh. Trong đề tài này, tất cả 1.085 file đều có fs = 16.000 Hz. 
+[114] : Là độ trễ (tính bằng số lượng mẫu) tại điểm sóng âm lặp lại giống nhất (đếm xem cứ sau bao nhiêu mẫu thì đường sóng lại lặp lại một chu kỳ.)
+[115] Tv: Tổng số khung hữu thanh. 
+[116] F0_median: Là tần số cơ bản trung vị của cả file âm thanh, đo bằng Hz - Đây là giá trị đại diện cho độ trầm hay bổng của toàn bộ file để đưa vào cơ sở dữ liệu, dùng làm 1 chiều trong Vector đặc trưng.
+[117] 2.3.2. Giá trị thông tin và ý nghĩa của đặc trưng Pitch - F₀
+[118] - Pitch - F₀ là một đặc trưng quan trọng giúp phản ánh cao độ (trầm/bổng) của giọng nói, mang lại nhiều giá trị thông tin quan trọng cho hệ thống: 
+[119] Giá trị F0 trung vị cho phép phân loại sơ bộ các giọng nói đàn ông thành 3 nhóm: giọng trầm, giọng tầm trung và giọng cao. Đây là tiêu chí phân loại ban đầu hiệu quả.
+[120] Các file âm thanh có giá trị F0 trung vị gần nhau cho thấy các giọng nói có cùng cao độ hoặc có khả năng là của cùng một người. 
+[121] Giá trị F0 trung vị giúp phân biệt rõ ràng các nhóm giọng khác nhau. Ví dụ: một giọng nói có F₀ median = 125 Hz (giọng trầm) và một giọng nói có F₀ median = 180 Hz (giọng cao) được hệ thống dễ dàng phân biệt ngay mà chưa cần tính toán phức tạp.
+[122] Nếu MFCC giúp nhận diện hình dạng bao phổ, màu sắc của âm thanh thì Pitch - F₀ bổ sung thông tin về tần số nguồn. Sự kết hợp này giúp hệ thống phân biệt trường hợp những người nói có âm sắc tương tự nhưng giọng người này nói trầm hơn người kia.
+[123] 2.4. Đặc trưng Spectral Centroid (Trọng tâm phổ)
+[124] 2.4.1. Giới thiệu về Spectral Centroid
+[125] - Spectral Centroid cho biết tần số mà tại đó năng lượng phổ cân bằng, đóng vai trò cho biết độ sáng, tối của âm thanh.
+[126] - Công thức tính biến đổi Fourier thời gian ngắn (STFT) và giá trị trung bình đại diện cho cả tệp âm thanh:
+
+[127] Centroid[t]: Trọng tâm phổ tại khung thứ t (đo bằng Hz).
+[128] k: Chỉ số vạch tần số
+[129] K: Tổng số vạch tần số được máy tính phân tích trong một đoạn (sau phép biến đổi Fourier - FFT).
+[130] f(k): Giá trị tần số thực tế (đo bằng Hz) tại vạch thứ k. (Đây là vị trí của nốt trầm hay nốt cao trên thang đo tần số).
+[131] : Độ to của âm thanh tại tần số f(k) ở đoạn t.
+[132] 
+[133] Ts : Tổng số khung thực sự phát ra tiếng nói trong file sau khi đã lọc bỏ các đoạn im lặng và ngắt nghỉ.
+[134]  (Spectral Centroid mean) : Giá trị trọng tâm phổ trung bình của cả file âm thanh (đo bằng Hz)  - đây là giá trị đại diện cho độ sáng/tối của toàn bộ file để lưu vào cơ sở dữ liệu, chiếm 1 chiều trong vector đặc trưng.
+[135] 
+[136] 
+[137] 2.4.2. Giá trị thông tin và ý nghĩa của đặc trưng Spectral Centroid
+[138] - Spectral Centroid giúp đo lường xem giọng nói nghe “sáng” hay “tối” : Cho biết năng lượng âm thanh đang tập trung chủ yếu ở dải tần số nào. Nếu trọng tâm lệch về tần số thấp, giọng nghe sẽ tối, ngược lại nếu lệch về tần số cao, giọng nghe sẽ sáng.
+[139] - Các giọng nói có giá trị Spectral Centroid mean gần nhau cho thấy chúng có cùng tông màu giọng. Còn nếu các giọng nói có giá trị Spectral Centroid mean khác xa nhau thì sẽ phản ánh sự khác biệt về độ sáng của chất giọng. 
+[140] 2.5. Tổng kết bộ đặc trưng
+[141] - Ghép ba loại đặc trưng lại, mỗi file được biểu diễn bằng một vector 15 chiều:
+[142] 	vector = [ c1, c2, …, c13, F0 median, SC mean]
+[143] - Ba đặc trưng này bổ sung cho nhau theo các khía cạnh khác nhau:
+[144] MFCC cung cấp chi tiết thông tin về âm sắc, đóng vai trò quyết định trong việc nhận diện, phân biệt người nói.
+[145] Pitch – F0  đo lường trực tiếp cao độ (độ trầm/bổng), giúp hệ thống phân nhóm người nói vào các dải giọng (trầm, trung, cao).
+[146] Spectral Centroid cung cấp thông tin về độ sáng của chất giọng. Đặc trưng này đóng vai trò bổ trợ MFCC và F0 trong việc phân biệt các giọng có độ sáng khác nhau.
+[147] KẾT LUẬN
+[148] Trong báo cáo môn học lần một, nhóm đã xây dựng được bộ dữ liệu có 15 người nói với tổng cộng 1.085 file âm thanh giọng nói đàn ông có định dạng WAV, một kênh (mono), 16 bit dept, đảm bảo tần số lấy mẫu 16.000 Hz, thời lượng mỗi file kéo dài từ 3 đến dưới 10 giây. Đồng thời, báo cáo đã phân tích và xác định bộ đặc trưng âm thanh bao gồm:  MFCC c1 - c13, Pitch - F0 và Spectral centroid (Tính toán thành 1 Vector 15 chiều).
+[149] Tiếp nối những lý thuyết và tập dữ liệu đã chuẩn bị, nội dung của báo cáo lần hai sẽ là về việc triển khai thực thi các nội dung tiếp theo của đề tài là triển khai các thuật toán trích rút đặc trưng, xây dựng cơ sở dữ liệu quản trị các đặc trưng âm thanh và triển khai hệ thống tìm kiếm file giọng nói đàn ông tương đồng.
+[150] 
+[151] 
+[152] 
+[153] 
+[154] 
+[155] 
+[156] 
+[157] 
+[158] 
+[159] 
+[160] 
+[161] 
+[162] 
+[163] 
